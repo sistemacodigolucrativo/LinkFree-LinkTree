@@ -128,7 +128,8 @@ async function run() {
                 const before=await form.locator('#ALLOW_REGISTRATION').isChecked();
                 const help=form.locator('.lf-config-help');
                 assert.equal(await help.count(),1,'Registration help missing');
-                await help.locator('summary').click();
+                await help.locator('summary').focus();
+                await page.keyboard.press('Enter');
                 assert(await help.locator('p').isVisible(),'Registration help did not open');
                 assert.equal(await form.locator('#ALLOW_REGISTRATION').isChecked(),before,'Opening help changed setting');
               }

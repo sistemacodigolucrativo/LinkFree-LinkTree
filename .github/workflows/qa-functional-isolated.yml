@@ -127,8 +127,10 @@ jobs:
             if [ "$i" -eq 30 ]; then echo 'Maintenance fixture failed to start'; exit 1; fi
             sleep 1
           done
-          status=$(curl -sS -o /tmp/linkfree-audit/maintenance.html -w '%{http_code}' http://127.0.0.1:18768/)
+          status=$(curl -sS -D /tmp/linkfree-audit/maintenance.headers -o /tmp/linkfree-audit/maintenance.html -w '%{http_code}' http://127.0.0.1:18768/)
           test "$status" = 503
+          grep -qi '^Retry-After: 300' /tmp/linkfree-audit/maintenance.headers
+          grep -qi '^Cache-Control:.*no-store' /tmp/linkfree-audit/maintenance.headers
           grep -q 'Serviço temporariamente indisponível' /tmp/linkfree-audit/maintenance.html
           grep -q 'Estamos realizando melhorias' /tmp/linkfree-audit/maintenance.html
           grep -q 'HTTP 503' /tmp/linkfree-audit/maintenance.html
