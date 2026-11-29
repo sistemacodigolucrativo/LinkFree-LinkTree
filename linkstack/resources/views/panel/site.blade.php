@@ -64,6 +64,7 @@
           <div class="lf-site-fields">
             <div class="lf-site-field">
               <label for="field-site-logo" class="form-label fw-semibold">{{__('messages.Site logo')}}</label>
+              @include('components.admin-context-help', ['helpKey' => 'SITE_LOGO', 'helpLabel' => __('messages.Site logo')])
               @if(file_exists(base_path('assets/linkstack/images/').findFile('avatar')))
                 <button class="btn btn-link btn-sm ms-2 text-danger" type="submit" formaction="{{ route('delAvatar') }}" formmethod="post" onclick="return confirm('Remover logotipo?')">Remover logotipo</button>
               @endif
@@ -71,6 +72,7 @@
             </div>
             <div class="lf-site-field">
               <label for="field-site-favicon" class="form-label fw-semibold">{{__('messages.Favicon')}}</label>
+              @include('components.admin-context-help', ['helpKey' => 'SITE_FAVICON', 'helpLabel' => __('messages.Favicon')])
               @if(file_exists(base_path('assets/linkstack/images/').findFile('favicon')))
                 <button class="btn btn-link btn-sm ms-2 text-danger" type="submit" formaction="{{ route('delFavicon') }}" formmethod="post" onclick="return confirm('Remover favicon?')">Remover favicon</button>
               @endif
@@ -78,6 +80,7 @@
             </div>
             <div class="lf-site-field lf-site-field-wide">
               <label for="lf-site-home-message" class="form-label fw-semibold">{{ __('messages.Home message') }}</label>
+              @include('components.admin-context-help', ['helpKey' => 'SITE_MESSAGE', 'helpLabel' => __('messages.Home message')])
               @php $existingMessage = $home_message === 'default' ? __('messages.HOME.MESSAGE') : $home_message; @endphp
               <textarea class="form-control ckeditor" id="lf-site-home-message" name="message" rows="4">{{ old('message', $existingMessage) }}</textarea>
               <p class="form-text">Esse campo também alimenta a descrição existente na página inicial. Os textos das seções são editados nas demais abas.</p>
@@ -116,6 +119,7 @@
                     <input class="form-check-input" id="lf-site-{{ $key }}" type="checkbox" name="{{ $key }}" value="1"
                            @checked((bool) old($key, $siteValues[$key] ?? false))>
                     <label class="form-check-label fw-semibold" for="lf-site-{{ $key }}">{{ $definition['label'] }}</label>
+                    @include('components.admin-context-help', ['helpKey' => 'SITE_'.$key, 'helpLabel' => $definition['label']])
                   </div>
                 @else
                   <label class="form-label fw-semibold" for="lf-site-{{ $key }}">{{ $definition['label'] }}</label>

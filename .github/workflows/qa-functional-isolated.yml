@@ -114,6 +114,26 @@ jobs:
         run: |
           python3 scripts/qa-isolated/reviews_acceptance.py
           php scripts/qa-isolated/reviews_brand_dynamic.php
+      - name: Verify maintenance response in isolated application
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/linkfree-audit/linkstack
+          MAINTENANCE_MODE=true LOCALE=pt-BR php -S 127.0.0.1:18768 server.php > /tmp/linkfree-audit/maintenance-server.log 2>&1 &
+          maintenance_pid=$!
+          trap 'kill "$maintenance_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --silent --output /dev/null --max-time 2 http://127.0.0.1:18768/; then break; fi
+            if [ "$i" -eq 30 ]; then echo 'Maintenance fixture failed to start'; exit 1; fi
+            sleep 1
+          done
+          status=$(curl -sS -D /tmp/linkfree-audit/maintenance.headers -o /tmp/linkfree-audit/maintenance.html -w '%{http_code}' http://127.0.0.1:18768/)
+          test "$status" = 503
+          grep -qi '^Retry-After: 300' /tmp/linkfree-audit/maintenance.headers
+          grep -qi '^Cache-Control:.*no-store' /tmp/linkfree-audit/maintenance.headers
+          grep -q 'Serviço temporariamente indisponível' /tmp/linkfree-audit/maintenance.html
+          grep -q 'Estamos realizando melhorias' /tmp/linkfree-audit/maintenance.html
+          grep -q 'HTTP 503' /tmp/linkfree-audit/maintenance.html
       - name: Verify local PHP mail with a fake local MTA
         shell: bash
         run: |

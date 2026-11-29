@@ -44,6 +44,7 @@
     <div class="lf-vip-switch-copy">
       <strong class="d-block">Novos cadastros VIP</strong>
       <small class="text-muted d-block">Conceder VIP automaticamente a novas contas.</small>
+      @include('components.admin-context-help', ['helpKey' => 'AUTO_VIP', 'helpLabel' => 'Novos cadastros VIP'])
     </div>
     <div class="form-check form-switch d-flex align-items-center gap-2 m-0">
       <input type="hidden" name="enabled" value="0">

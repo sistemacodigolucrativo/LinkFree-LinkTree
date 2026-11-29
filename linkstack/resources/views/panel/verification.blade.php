@@ -56,6 +56,7 @@
                     @csrf
                     <input type="hidden" name="decision" value="reject">
                     <label class="small" for="reject-{{ $entry->id }}">Motivo da recusa</label>
+                    @include('components.admin-context-help', ['helpKey' => 'VERIFICATION_REJECTION', 'helpLabel' => 'Motivo da recusa'])
                     <textarea id="reject-{{ $entry->id }}" name="response" class="form-control form-control-sm mb-2"
                               maxlength="1000" rows="2" required></textarea>
                     <button type="submit" class="btn btn-sm btn-outline-danger">Recusar</button>

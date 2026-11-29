@@ -22,16 +22,19 @@
         <div class="row g-3">
           <div class="col-12 col-md-8">
             <label for="new-user-name" class="form-label fw-semibold">Nome</label>
+            @include('components.admin-context-help', ['helpKey' => 'NEW_USER_NAME', 'helpLabel' => 'Nome'])
             <input type="text" class="form-control" id="new-user-name" name="name"
                    value="{{ old('name', $suggestedName) }}" maxlength="255" autocomplete="off" required>
           </div>
           <div class="col-12 col-md-8">
             <label for="new-user-email" class="form-label fw-semibold">E-mail</label>
+            @include('components.admin-context-help', ['helpKey' => 'NEW_USER_EMAIL', 'helpLabel' => 'E-mail'])
             <input type="email" class="form-control" id="new-user-email" name="email"
                    value="{{ old('email', $suggestedEmail) }}" maxlength="255" autocomplete="off" required>
           </div>
           <div class="col-12 col-md-8">
             <label for="new-user-password" class="form-label fw-semibold">Senha inicial</label>
+            @include('components.admin-context-help', ['helpKey' => 'NEW_USER_PASSWORD', 'helpLabel' => 'Senha inicial'])
             <div class="input-group">
               <input type="password" class="form-control" id="new-user-password" name="password"
                      value="{{ $suggestedPassword }}" minlength="8" maxlength="255" autocomplete="new-password" required>

@@ -7,6 +7,7 @@
       @if(\GeoSot\EnvEditor\Facades\EnvEditor::keyExists($key))
         <div class="mb-3">
           <label for="env-{{ $key }}">{{ $label }} ({{ $key }})</label>
+          @include('components.admin-context-help', ['helpKey' => 'ENV_'.$key, 'helpLabel' => $label])
           <input class="form-control" id="env-{{ $key }}" name="{{ $key }}" value="{{ env($key) }}" required>
         </div>
       @endif

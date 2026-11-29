@@ -58,6 +58,18 @@ async function run(){
   seedHistories();
   const browser=await chromium.launch({headless:true});
   try{
+    for(const width of [375,1280]) await check('Maintenance page HTTP and layout '+width,async()=>{
+      const context=await browser.newContext({viewport:{width,height:844}});
+      try {
+        const page=await context.newPage();
+        const response=await page.goto('http://127.0.0.1:18768/',{waitUntil:'domcontentloaded',timeout:25000});
+        assert.equal(response.status(),503);
+        assert.match(await page.locator('h1').innerText(),/Estamos realizando melhorias/);
+        assert.equal(await page.locator('.code').innerText(),'HTTP 503');
+        const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,code:parseFloat(getComputedStyle(document.querySelector('.code')).fontSize),main:parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)}));
+        assert(metrics.overflow<=2 && metrics.code<metrics.main,'Maintenance layout invalid '+JSON.stringify(metrics));
+      } finally {await context.close();}
+    });
     for(const [width,mode] of [[375,'dark'],[1280,'light']]){
       const context=await browser.newContext({
         viewport:{width,height:width===375?844:900},
@@ -72,6 +84,26 @@ async function run(){
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
         await login(page);
+        await check('Sidebar hidden during actual navigation '+width,async()=>{
+          await page.goto(base+'/admin/overview',{waitUntil:'domcontentloaded'});
+          await page.evaluate(()=>window.addEventListener('pagehide',()=>{
+            sessionStorage.setItem('qa-sidebar-before-navigation',getComputedStyle(document.querySelector('.sidebar-default')).visibility);
+          },{once:true}));
+          await Promise.all([
+            page.waitForURL('**/admin/config'),
+            page.locator('.admin-overview-page a[href$="/admin/config"]').first().click()
+          ]);
+          assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-sidebar-before-navigation')),'hidden');
+          assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('lf-sidebar-navigating')),false);
+          await page.goto(base+'/admin/overview',{waitUntil:'domcontentloaded'});
+          const formNavigation=page.waitForURL(url=>url.pathname==='/admin/config');
+          await page.evaluate(()=>{
+            window.addEventListener('pagehide',()=>sessionStorage.setItem('qa-sidebar-form-navigation',getComputedStyle(document.querySelector('.sidebar-default')).visibility),{once:true});
+            const form=document.createElement('form'); form.method='get'; form.action='/admin/config'; document.body.appendChild(form); form.submit();
+          });
+          await formNavigation;
+          assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-sidebar-form-navigation')),'hidden','Native form navigation exposed the sidebar');
+        });
         await check('Public report control and keyboard '+width,async()=>{
           const response=await page.goto(base+'/@auditfree',{waitUntil:'domcontentloaded'});
           assert.equal(response.status(),200);
@@ -226,6 +258,12 @@ async function run(){
           assert.equal(await page.locator('aside[data-panel-context=admin]').count(),1,'Duplicate Sidebar');
           assert.equal(await page.locator('.lf-site-section-toolbar .lf-site-close').count(),1);
           assert.equal(await page.locator('#lf-site-final_title').count(),1);
+          const info=page.locator('#lf-site-show_final').locator('..').locator('.lf-admin-help');
+          assert.equal(await info.count(),1,'Missing contextual help for section visibility');
+          const before=await page.locator('#lf-site-show_final').isChecked();
+          await info.locator('summary').click();
+          assert(await info.locator('p').isVisible());
+          assert.equal(await page.locator('#lf-site-show_final').isChecked(),before,'Help changed the setting');
           await page.locator('.lf-site-close').click();
           await page.waitForURL('**/admin/site',{timeout:18000});
           assert.equal(await page.locator('.lf-site-form-card').count(),0);

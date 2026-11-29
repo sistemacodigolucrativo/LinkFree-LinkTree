@@ -56,7 +56,12 @@ timeout 180s ./node_modules/.bin/playwright install --with-deps chromium > /tmp/
 cd "$QA_APP_ROOT"
 php -S 127.0.0.1:18765 server.php > /tmp/linkfree-audit/config-server.log 2>&1 &
 SERVER_PID=$!
-trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+MAINTENANCE_PID=''
+if [ "${QA_ADMIN_UX_ONLY:-0}" = "1" ]; then
+  MAINTENANCE_MODE=true LOCALE=pt-BR php -S 127.0.0.1:18768 server.php > /tmp/linkfree-audit/maintenance-browser-server.log 2>&1 &
+  MAINTENANCE_PID=$!
+fi
+trap 'kill "$SERVER_PID" ${MAINTENANCE_PID:+"$MAINTENANCE_PID"} 2>/dev/null || true' EXIT
 for i in $(seq 1 45); do
   if curl --fail --silent --output /dev/null --max-time 2 http://127.0.0.1:18765/login; then break; fi
   if [ "$i" -eq 45 ]; then echo 'Local server did not start'; tail -n 40 /tmp/linkfree-audit/config-server.log; exit 1; fi

@@ -56,12 +56,14 @@
           <form method="POST" action="{{ route('admin.abuse-reports.update', ['id' => $record->id]) }}">
             @csrf
             <label class="form-label" for="abuse-report-status">Situação</label>
+            @include('components.admin-context-help', ['helpKey' => 'ABUSE_STATUS', 'helpLabel' => 'Situação'])
             <select id="abuse-report-status" name="status" class="form-select mb-3" required>
               @foreach($statuses as $key => $label)
                 <option value="{{ $key }}" @selected(old('status', $record->status) === $key)>{{ $label }}</option>
               @endforeach
             </select>
             <label class="form-label" for="abuse-report-note">Observação administrativa</label>
+            @include('components.admin-context-help', ['helpKey' => 'ABUSE_NOTE', 'helpLabel' => 'Observação administrativa'])
             <textarea id="abuse-report-note" name="note" class="form-control mb-2"
               rows="5" maxlength="2000" placeholder="Registre os fatos analisados e a justificativa. Obrigatório para resolver ou arquivar.">{{ old('note') }}</textarea>
             <button class="btn btn-primary" type="submit">Salvar decisão</button>

@@ -23,6 +23,7 @@
 <form action="{{ route('editTheme') }}" method="post" enctype="multipart/form-data" id="theme-upload-form">
 @csrf
 <label for="field-zip" class="form-label">Arquivo ZIP do tema</label>
+@include('components.admin-context-help', ['helpKey' => 'THEME_UPLOAD', 'helpLabel' => 'Arquivo ZIP do tema'])
 <input type="file" accept=".zip,application/zip" name="zip" class="form-control" id="field-zip" required>
 <span id="theme-upload-status" class="small" role="status"></span>
 <noscript><button type="submit" class="btn btn-primary mt-2">Enviar tema</button></noscript>
@@ -45,6 +46,7 @@
       <input class="form-check-input" type="checkbox" id="lf-admin-{{ $field }}"
        name="{{ $field }}" value="1" @checked($lfAllowed[$field] ?? false)>
       <label class="form-check-label" for="lf-admin-{{ $field }}">{{ __('messages.'.$definition['label']) }}</label>
+      @include('components.admin-context-help', ['helpKey' => 'THEME_'.$field, 'helpLabel' => __('messages.'.$definition['label'])])
      </div>
     </div>
     @endforeach
