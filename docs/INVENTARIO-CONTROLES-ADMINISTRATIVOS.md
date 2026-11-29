@@ -30,6 +30,82 @@ Amostras geradas dinamicamente (por exemplo, laços de campos da página inicial
 - `app/Http/Controllers/AdminController.php`: persistência e validação dos formulários administrativos.
 - `app/Http/Controllers/GithubThemesController.php`: configuração e instalação de temas do GitHub.
 
+## Campos dinâmicos da página inicial
+
+Estes controles editam o conteúdo global da página inicial; os perfis individuais não são alterados. Campos de texto alteram o conteúdo indicado pelo rótulo. As chaves de exibição ocultam ou mostram a seção sem apagar os textos salvos.
+
+| Chave | Rótulo | Tipo | Limite |
+| --- | --- | --- | --- |
+| `nav_features` | Menu: Recursos | texto | 80 |
+| `nav_steps` | Menu: Como funciona | texto | 80 |
+| `nav_faq` | Menu: Dúvidas | texto | 80 |
+| `nav_catalog` | Menu: Catálogo completo | texto | 80 |
+| `nav_roadmap` | Menu: Novas ferramentas | texto | 80 |
+| `button_explore` | Botão: Conhecer recursos | texto | 80 |
+| `button_login` | Botão: Entrar | texto | 80 |
+| `button_register` | Botão: Cadastro | texto | 80 |
+| `button_dashboard` | Botão: Painel | texto | 80 |
+| `button_my_panel` | Botão do menu: Meu painel | texto | 80 |
+| `button_learn` | Botão secundário | texto | 80 |
+| `hero_eyebrow` | Chamada superior | texto | 120 |
+| `hero_title` | Título principal | texto | 120 |
+| `hero_accent` | Título em destaque | texto | 120 |
+| `hero_description` | Descrição principal | texto longo | 1000 |
+| `hero_note` | Mensagem curta abaixo dos botões | texto | 240 |
+| `hero_demo_label` | Descrição acessível do exemplo | texto | 150 |
+| `show_features` | Exibir seção Recursos | ativação de seção | — |
+| `features_eyebrow` | Chamada | texto | 120 |
+| `features_title` | Título | texto | 160 |
+| `features_intro` | Descrição | texto longo | 700 |
+| `feature1_title` | Card 1: título | texto | 100 |
+| `feature1_description` | Card 1: descrição | texto longo | 600 |
+| `feature2_title` | Card 2: título | texto | 100 |
+| `feature2_description` | Card 2: descrição | texto longo | 600 |
+| `feature3_title` | Card 3: título | texto | 100 |
+| `feature3_description` | Card 3: descrição | texto longo | 600 |
+| `show_steps` | Exibir seção Como funciona | ativação de seção | — |
+| `steps_eyebrow` | Chamada | texto | 120 |
+| `steps_title` | Título | texto | 160 |
+| `steps_intro` | Descrição | texto longo | 700 |
+| `step1_title` | Etapa 1: título | texto | 100 |
+| `step1_description` | Etapa 1: descrição | texto | 400 |
+| `step2_title` | Etapa 2: título | texto | 100 |
+| `step2_description` | Etapa 2: descrição | texto | 400 |
+| `step3_title` | Etapa 3: título | texto | 100 |
+| `step3_description` | Etapa 3: descrição | texto | 400 |
+| `show_faq` | Exibir perguntas frequentes | ativação de seção | — |
+| `faq_eyebrow` | Chamada | texto | 120 |
+| `faq_title` | Título | texto | 160 |
+| `faq1_question` | Pergunta 1 | texto | 160 |
+| `faq1_answer` | Resposta 1 | texto longo | 800 |
+| `faq2_question` | Pergunta 2 | texto | 160 |
+| `faq2_answer` | Resposta 2 | texto longo | 800 |
+| `faq3_question` | Pergunta 3 | texto | 160 |
+| `faq3_answer` | Resposta 3 | texto longo | 800 |
+| `show_final` | Exibir chamada final | ativação de seção | — |
+| `final_eyebrow` | Chamada | texto | 120 |
+| `final_title` | Título | texto | 160 |
+| `final_description` | Descrição | texto longo | 800 |
+| `footer_home` | Texto do link: Início | texto | 80 |
+| `footer_terms` | Texto do link: Termos | texto | 80 |
+| `footer_privacy` | Texto do link: Privacidade | texto | 80 |
+| `footer_contact` | Texto do link: Contato | texto | 80 |
+
 ## Limites da auditoria
 
 A inspeção estática indica locais e nomes; não substitui testes de acesso, validação visual, permissões e efeitos de cada controle em cada configuração. As caixas foram adicionadas apenas onde seu conteúdo foi revisado; os demais controles exigem avaliação individual.
+
+## Permissões dinâmicas de temas
+
+Cada chave abaixo autoriza o membro a editar o atributo correspondente. Ao desativá-la, o valor previamente salvo não é apagado, mas deixa de ser aplicado enquanto a permissão estiver desativada. A seleção e os valores são validados pelo servidor.
+
+| Chave | Atributo |
+| --- | --- |
+| `background_color` | Cor de fundo da página |
+| `text_color` | Cor do texto da página |
+| `button_color` | Cor dos botões |
+| `button_text` | Cor do texto dos botões |
+| `font_family` | Fonte da página |
+| `button_style` | Estilo dos botões |
+| `border_radius` | Arredondamento dos botões |
+| `spacing` | Espaçamento entre botões |
