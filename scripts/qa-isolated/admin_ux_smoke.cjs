@@ -250,6 +250,12 @@ async function run(){
           assert.equal(await page.locator('aside[data-panel-context=admin]').count(),1,'Duplicate Sidebar');
           assert.equal(await page.locator('.lf-site-section-toolbar .lf-site-close').count(),1);
           assert.equal(await page.locator('#lf-site-final_title').count(),1);
+          const info=page.locator('#lf-site-show_final').locator('..').locator('.lf-admin-help');
+          assert.equal(await info.count(),1,'Missing contextual help for section visibility');
+          const before=await page.locator('#lf-site-show_final').isChecked();
+          await info.locator('summary').click();
+          assert(await info.locator('p').isVisible());
+          assert.equal(await page.locator('#lf-site-show_final').isChecked(),before,'Help changed the setting');
           await page.locator('.lf-site-close').click();
           await page.waitForURL('**/admin/site',{timeout:18000});
           assert.equal(await page.locator('.lf-site-form-card').count(),0);
