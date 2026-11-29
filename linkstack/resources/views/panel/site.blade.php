@@ -119,6 +119,7 @@
                     <input class="form-check-input" id="lf-site-{{ $key }}" type="checkbox" name="{{ $key }}" value="1"
                            @checked((bool) old($key, $siteValues[$key] ?? false))>
                     <label class="form-check-label fw-semibold" for="lf-site-{{ $key }}">{{ $definition['label'] }}</label>
+                    @include('components.admin-context-help', ['helpKey' => 'SITE_'.$key, 'helpLabel' => $definition['label']])
                   </div>
                 @else
                   <label class="form-label fw-semibold" for="lf-site-{{ $key }}">{{ $definition['label'] }}</label>

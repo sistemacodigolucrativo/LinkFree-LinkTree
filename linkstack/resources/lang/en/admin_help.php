@@ -72,4 +72,8 @@ return [
  'PAGE_CONTACT' => 'Content of the public contact page. Saving changes what visitors see; check the contact details.',
  'ADVANCED_CONFIG' => 'Application advanced configuration file editor. Incorrect changes can interrupt features; keep a copy and only change values you understand.',
  'AUTO_VIP' => 'Enable to assign VIP to newly registered accounts. Disable to assign the ordinary role to new registrations; existing accounts are unchanged.',
+ 'SITE_show_features' => 'Enable the features section on the home page. Disable to hide it and its navigation link; saved text remains.',
+ 'SITE_show_steps' => 'Enable the how-it-works section on the home page. Disable to hide it and its navigation link; saved text remains.',
+ 'SITE_show_faq' => 'Enable frequently asked questions on the home page. Disable to hide them and their navigation link; saved questions and answers remain.',
+ 'SITE_show_final' => 'Enable the final call to action on the home page. Disable to hide it; saved text remains for later use.',
 ];

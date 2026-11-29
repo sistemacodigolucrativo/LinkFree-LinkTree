@@ -72,4 +72,8 @@ return [
  'PAGE_CONTACT' => 'Conteúdo da página pública de contato. Salvar altera o texto exibido aos visitantes; confira os meios de contato informados.',
  'ADVANCED_CONFIG' => 'Editor do arquivo avançado da aplicação. Alterações incorretas podem interromper recursos; preserve uma cópia e altere somente valores que você compreenda.',
  'AUTO_VIP' => 'Ative para que novos cadastros recebam o perfil VIP automaticamente. Desative para que novos cadastros voltem ao perfil comum; as contas existentes não mudam.',
+ 'SITE_show_features' => 'Ative para exibir a seção de recursos na página inicial. Desative para ocultá-la e retirar seu acesso no menu; os textos permanecem salvos.',
+ 'SITE_show_steps' => 'Ative para exibir a seção Como funciona na página inicial. Desative para ocultá-la e retirar seu acesso no menu; os textos permanecem salvos.',
+ 'SITE_show_faq' => 'Ative para exibir as perguntas frequentes na página inicial. Desative para ocultá-las e retirar seu acesso no menu; perguntas e respostas permanecem salvas.',
+ 'SITE_show_final' => 'Ative para exibir a chamada final da página inicial. Desative para ocultá-la; os textos permanecem salvos para uso posterior.',
 ];
