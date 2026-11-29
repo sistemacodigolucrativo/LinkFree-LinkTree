@@ -93,4 +93,9 @@ return [
  'NEW_USER_EMAIL' => 'Sign-in email for the new account. It must be valid and not already used by another account.',
  'NEW_USER_PASSWORD' => 'Initial password for accessing the new account. Use at least eight characters and share it securely.',
  'VERIFICATION_REJECTION' => 'Required reason for rejecting the badge request. The decision and response are recorded in the request history.',
+ 'LINKTYPE_ICON' => 'Bootstrap icon class displayed for this block type. Choose an available icon so it can render correctly.',
+ 'LINKTYPE_TYPENAME' => 'Internal identifier for this block type. Choose carefully when creating it: this screen does not allow it to be changed later.',
+ 'LINKTYPE_TITLE' => 'Name used to identify this block type in areas that list available types.',
+ 'LINKTYPE_DESCRIPTION' => 'Descriptive text associated with this block type, to help identify it where its description is displayed.',
+ 'LINKTYPE_PARAMS' => 'Additional parameters for this block type. This field may be empty; otherwise it must contain valid JSON. Change it only if you know the expected structure.',
 ];

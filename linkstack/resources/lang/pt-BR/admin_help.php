@@ -93,4 +93,9 @@ return [
  'NEW_USER_EMAIL' => 'E-mail de acesso da nova conta. Deve ser válido e não pode estar em uso por outra conta.',
  'NEW_USER_PASSWORD' => 'Senha inicial para acesso à nova conta. Use pelo menos oito caracteres e compartilhe-a por um meio seguro.',
  'VERIFICATION_REJECTION' => 'Motivo obrigatório para recusar a solicitação de selo. A decisão e a resposta são registradas no histórico da solicitação.',
+ 'LINKTYPE_ICON' => 'Nome da classe do ícone Bootstrap exibido para este tipo de bloco. Escolha um ícone disponível para que ele apareça corretamente.',
+ 'LINKTYPE_TYPENAME' => 'Identificador interno do tipo de bloco. Escolha com cuidado ao criar: ele não pode ser alterado nesta tela depois de salvo.',
+ 'LINKTYPE_TITLE' => 'Nome apresentado para identificar este tipo de bloco nas áreas que listam os tipos disponíveis.',
+ 'LINKTYPE_DESCRIPTION' => 'Texto descritivo associado a este tipo de bloco, para ajudar a identificá-lo nas áreas que exibem sua descrição.',
+ 'LINKTYPE_PARAMS' => 'Parâmetros adicionais do tipo de bloco. O campo pode ficar vazio; se preenchido, deve conter JSON válido. Altere apenas quando souber qual estrutura é esperada.',
 ];

@@ -105,6 +105,10 @@ Estes controles editam o conteúdo global da página inicial; os perfis individu
 | `footer_privacy` | Texto do link: Privacidade | texto | 80 |
 | `footer_contact` | Texto do link: Contato | texto | 80 |
 
+## Tipos de bloco
+
+Os formulários `resources/views/admin/linktype/create.blade.php` e `resources/views/admin/linktype/edit.blade.php` permitem configurar ícone, identificador, título, descrição e parâmetros. O identificador fica somente para leitura na edição; os parâmetros são opcionais e, quando preenchidos, devem ser JSON válido. O servidor restringe essas operações ao administrador. As caixas explicam individualmente cada campo.
+
 ## Limites da auditoria
 
 A inspeção estática indica locais e nomes; não substitui testes de acesso, validação visual, permissões e efeitos de cada controle em cada configuração. As caixas foram adicionadas apenas onde seu conteúdo foi revisado; os demais controles exigem avaliação individual.

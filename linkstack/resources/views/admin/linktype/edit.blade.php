@@ -34,6 +34,7 @@
 
             <div class="form-group">
                 <label for="icon">Ícone</label>
+                @include('components.admin-context-help', ['helpKey' => 'LINKTYPE_ICON', 'helpLabel' => 'Ícone'])
                 <input type='text' value="{{$linktype->icon}}" name='icon' class="form-control @error('icon') is-invalid @enderror">
                 <a href="https://icons.getbootstrap.com/" target="_blank">View Icons Here</a>
 
@@ -45,6 +46,7 @@
 
             <div class="form-group">
                 <label for="typename">Identificador curto</label>
+                @include('components.admin-context-help', ['helpKey' => 'LINKTYPE_TYPENAME', 'helpLabel' => 'Identificador curto'])
                 <input type='text' value="{{$linktype->typename}}" name='typename' readonly class="form-control @error('typename') is-invalid @enderror">
 
 
@@ -56,6 +58,7 @@
 
             <div class="form-group">
                 <label for="field-title">Título</label>
+                @include('components.admin-context-help', ['helpKey' => 'LINKTYPE_TITLE', 'helpLabel' => 'Título'])
                 <input type='text' name='title' value="{{$linktype->title}}" class='form-control @error("title") is-invalid @enderror'>
 
                 @error('title')
@@ -66,6 +69,7 @@
 
             <div class="form-group">
                 <label for="field-description">Descrição</label>
+                @include('components.admin-context-help', ['helpKey' => 'LINKTYPE_DESCRIPTION', 'helpLabel' => 'Descrição'])
                 <textarea name='description' class="form-control @error('description') is-invalid @enderror" rows='3' id="field-description">{{$linktype->description}}</textarea>
 
 
@@ -78,6 +82,7 @@
 
             <div class="form-group">
                 <label for="field-params">Parâmetros</label>
+                @include('components.admin-context-help', ['helpKey' => 'LINKTYPE_PARAMS', 'helpLabel' => 'Parâmetros'])
                 <textarea name='params' class="form-control  @error('params') is-invalid @enderror" rows='20' id="field-params">{{$linktype->params}}</textarea>
 
 
