@@ -58,6 +58,18 @@ async function run(){
   seedHistories();
   const browser=await chromium.launch({headless:true});
   try{
+    for(const width of [375,1280]) await check('Maintenance page HTTP and layout '+width,async()=>{
+      const context=await browser.newContext({viewport:{width,height:844}});
+      try {
+        const page=await context.newPage();
+        const response=await page.goto('http://127.0.0.1:18768/',{waitUntil:'domcontentloaded',timeout:25000});
+        assert.equal(response.status(),503);
+        assert.match(await page.locator('h1').innerText(),/Estamos realizando melhorias/);
+        assert.equal(await page.locator('.code').innerText(),'HTTP 503');
+        const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,code:parseFloat(getComputedStyle(document.querySelector('.code')).fontSize),main:parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)}));
+        assert(metrics.overflow<=2 && metrics.code<metrics.main,'Maintenance layout invalid '+JSON.stringify(metrics));
+      } finally {await context.close();}
+    });
     for(const [width,mode] of [[375,'dark'],[1280,'light']]){
       const context=await browser.newContext({
         viewport:{width,height:width===375?844:900},

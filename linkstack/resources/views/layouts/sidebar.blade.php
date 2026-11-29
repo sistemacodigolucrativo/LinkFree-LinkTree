@@ -111,6 +111,7 @@ if ($isAdminPanel) {
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
             var link = event.target.closest('a[href]');
             if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+            if (link.getAttribute('href').trim().charAt(0) === '#') return;
             var url;
             try { url = new URL(link.href, location.href); } catch (_) { return; }
             if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
