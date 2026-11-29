@@ -89,11 +89,8 @@ if ($isAdminPanel) {
         body{background-color:inherit}
         /* O loader do template cobria toda a tela com branco ao navegar. */
         #loading{display:none!important}
-        @view-transition{navigation:auto}
-        {{-- Admin navigation must not cross-fade two sidebar snapshots. --}}
-        @if($isAdminPanel)
         @view-transition{navigation:none}
-        @endif
+        html.lf-sidebar-navigating .sidebar-default{visibility:hidden!important;transition:none!important}
       </style>
       <script>
         (function(){
@@ -101,6 +98,35 @@ if ($isAdminPanel) {
           try{mode=localStorage.getItem('color-mode')||'auto'}catch(_){}
           var dark=mode==='dark'||(mode==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
           if(dark)document.documentElement.classList.add('lf-prepaint-dark');
+        })();
+      </script>
+      <script>
+        (function () {
+          function hideAfterDispatch(event) {
+            Promise.resolve().then(function () {
+              if (!event.defaultPrevented) document.documentElement.classList.add('lf-sidebar-navigating');
+            });
+          }
+          document.addEventListener('click', function (event) {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+            var link = event.target.closest('a[href]');
+            if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+            var url;
+            try { url = new URL(link.href, location.href); } catch (_) { return; }
+            if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+            if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+            hideAfterDispatch(event);
+          });
+          document.addEventListener('submit', function (event) {
+            var form = event.target, submitter = event.submitter;
+            if (!(form instanceof HTMLFormElement)) return;
+            var target = (submitter && submitter.getAttribute('formtarget')) || form.target;
+            if (target && target !== '_self') return;
+            var url;
+            try { url = new URL((submitter && submitter.getAttribute('formaction')) || form.action, location.href); } catch (_) { return; }
+            if (url.origin === location.origin) hideAfterDispatch(event);
+          });
+          window.addEventListener('pageshow', function () { document.documentElement.classList.remove('lf-sidebar-navigating'); });
         })();
       </script>
 

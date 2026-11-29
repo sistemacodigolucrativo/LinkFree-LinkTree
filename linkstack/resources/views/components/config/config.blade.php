@@ -161,6 +161,22 @@ input[type=radio] + label {
 }
 </style>
 
+<style>
+.lf-config-help { display:inline-block; vertical-align:middle; margin-inline-start:.45rem; max-width:min(100%,34rem); font-size:.9rem; font-weight:400; }
+.lf-config-help summary { display:inline-flex; align-items:center; gap:.25rem; cursor:pointer; color:var(--lf-text,#26473a); font-weight:650; }
+.lf-config-help summary:focus-visible { outline:3px solid var(--lf-focus,#267a50); outline-offset:3px; border-radius:4px; }
+.lf-config-help p { margin:.55rem 0 0; padding:.8rem 1rem; color:var(--lf-text,#233b2d); background:var(--lf-surface,#f3f8f5); border:1px solid var(--lf-border,#c8dcd0); border-radius:.65rem; line-height:1.5; }
+</style>
+<?php
+function configHelp($key, $label = null) {
+    $text = __('admin_help.'.$key);
+    if ($text === 'admin_help.'.$key) return '';
+    $label = $label ?: __('messages.'.$key.'.title');
+    if ($label === 'messages.'.$key.'.title') $label = $key;
+    return '<details class="lf-config-help"><summary aria-label="'.e(__('admin_help.more').' — '.$label).'"><span aria-hidden="true">ⓘ</span> '.e(__('admin_help.more')).'</summary><p>'.e($text).'</p></details>';
+}
+?>
+
 <?php 
 function toggle($key){
 	echo '
@@ -168,7 +184,7 @@ function toggle($key){
 	<div class="form-group col-lg-8">
 	<input value="toggle" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
 	<input value="'.$key.'" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>
+	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>'; echo configHelp($key); echo '
     <p class="text-muted">'; echo __('messages.'.$key.'.description'); echo '</p>
 	<div class="input-group">
 	<div class="mb-3 form-check form-switch toggle-btn"><input name="toggle" class="switch toggle-btn" type="checkbox" id="'.$key.'"'; if(EnvEditor::getKey($key) == 'false'){echo '/>';}else{echo 'checked>';} echo '<label for="'.$key.'" class="form-check-label">'.__('messages.Enable').'</label></div>
@@ -192,7 +208,7 @@ function toggle2($key){
 	<div class="form-group col-lg-8">
 	<input value="toggle2" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
 	<input value="'.$key.'" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>
+	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>'; echo configHelp($key); echo '
     <p class="text-muted">'; echo __('messages.'.$key.'.description'); echo '</p>
 	<div class="input-group">
 	<div class="mb-3 form-check form-switch toggle-btn"><input name="toggle" class="switch toggle-btn" type="checkbox" id="'.$key.'"'; if(EnvEditor::getKey($key) == 'auth'){echo '/>';}else{echo 'checked>';} echo '<label for="'.$key.'" class="form-check-label">'.__('messages.Enable').'</label></div>
@@ -217,7 +233,7 @@ function text($key){
     <div class="form-group col-lg-8">
     <input value="text" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
     <input value="'.$key.'" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>
+	<h5 style="margin-top:50px">'; echo __('messages.'.$key.'.title'); echo '</h5>'; echo configHelp($key); echo '
     <p class="text-muted">'; echo __('messages.'.$key.'.description'); echo '</p>
     <div class="input-group">
     <input type="text" class="form-control form-control-lg" style="border-radius:.25rem;max-width:600px" class="form-control" aria-label="'.e(__('messages.'.$key.'.title')).'" name="value" value="'.e($configValue).'" required>';  echo '
@@ -251,7 +267,7 @@ function text($key){
 <div class="form-group col-lg-8">
 <input value="homeurl" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
 <input value="HOME_URL" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-<h5 style="margin-top:50px">{{__('messages.HOME_URL.title')}}</h5>
+<h5 style="margin-top:50px">{{__('messages.HOME_URL.title')}}</h5>{!! configHelp('HOME_URL') !!}
 <p class="text-muted">{{__('messages.HOME_URL.description')}}</p>
 <div class="input-group">
 
@@ -337,7 +353,7 @@ foreach($users as $user){if($user->littlelink_name != $configValue2){echo '<opti
 <div class="form-group col-lg-8">
 <input value="maintenance" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
 <input value="MAINTENANCE_MODE" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-<h5 style="margin-top:50px">{{__('messages.MAINTENANCE_MODE.title')}}</h5>
+<h5 style="margin-top:50px">{{__('messages.MAINTENANCE_MODE.title')}}</h5>{!! configHelp('MAINTENANCE_MODE') !!}
 <p class="text-muted">{{__('messages.MAINTENANCE_MODE.description')}}</p>
 <div class="input-group">
 <div class="mb-3 form-check form-switch toggle-btn"><input name="toggle" class="switch toggle-btn" type="checkbox" id="MAINTENANCE_MODE" <?php if(EnvEditor::getKey('MAINTENANCE_MODE') == 'true' or file_exists(base_path("storage/MAINTENANCE"))){echo 'checked>';}else{echo '/>';} ?><label for="MAINTENANCE_MODE" class="form-check-label">{{__('messages.Enable')}}</label></div>
@@ -378,6 +394,7 @@ document.getElementById("MAINTENANCE_MODE-form").addEventListener("change", func
 <input value="smtp" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
 <h5 style="margin-top:50px">{{__('messages.SMTP.title')}}</h5>
 <p class="text-muted">{{__('messages.SMTP.description')}}<br>{{__('messages.SMTP.description.alt')}}</p>
+{!! configHelp('SMTP_BUILT_IN', __('messages.SMTP.title')) !!}
 <div class="input-group">
 <div class="mb-3 form-check form-switch toggle-btn"><input name="toggle" class="switch toggle-btn" type="checkbox" id="toggle-smtp" <?php if(env('MAIL_MAILER') != 'built-in'){echo '/>';}else{echo 'checked>';} ?> <label for="toggle-smtp" class="form-check-label">{{__('messages.Enable')}}</label></div>
 </div></div>
@@ -386,32 +403,36 @@ document.getElementById("MAINTENANCE_MODE-form").addEventListener("change", func
 <div class="mb-3 form-check">
   <input type="checkbox" class="form-check-input" id="lf-local-mail" name="local_php" value="1" @checked(env('MAIL_MAILER') === 'local-php')>
   <label class="form-check-label" for="lf-local-mail">{{ __('local_mail.enable') }}</label>
+  {!! configHelp('SMTP_LOCAL', __('local_mail.enable')) !!}
   <p class="text-muted">{{ __('local_mail.description') }}</p>
 </div>
 <label for="lf-local-domain" class="form-label">{{ __('local_mail.domain') }}</label>
+{!! configHelp('SMTP_DOMAIN', __('local_mail.domain')) !!}
 <input id="lf-local-domain" class="form-control" name="LOCAL_MAIL_DOMAIN" value="{{ old('LOCAL_MAIL_DOMAIN', env('LOCAL_MAIL_DOMAIN')) }}" autocomplete="off">
 @error('LOCAL_MAIL_DOMAIN')<div class="text-danger" role="alert">{{ $message }}</div>@enderror
 <label for="lf-local-limit" class="form-label mt-2">{{ __('local_mail.hourly_limit') }}</label>
+{!! configHelp('SMTP_LIMIT', __('local_mail.hourly_limit')) !!}
 <input id="lf-local-limit" type="number" min="1" max="10000" class="form-control" name="LOCAL_MAIL_HOURLY_LIMIT" value="{{ old('LOCAL_MAIL_HOURLY_LIMIT', env('LOCAL_MAIL_HOURLY_LIMIT', 60)) }}">
 @error('LOCAL_MAIL_HOURLY_LIMIT')<div class="text-danger" role="alert">{{ $message }}</div>@enderror
 <label for="lf-local-envelope" class="form-label mt-2">{{ __('local_mail.envelope') }}</label>
+{!! configHelp('SMTP_ENVELOPE', __('local_mail.envelope')) !!}
 <select id="lf-local-envelope" name="LOCAL_MAIL_ENVELOPE_MODE" class="form-control">
   <option value="from" @selected(old('LOCAL_MAIL_ENVELOPE_MODE', env('LOCAL_MAIL_ENVELOPE_MODE', 'from')) === 'from')>{{ __('local_mail.envelope_from') }}</option>
   <option value="provider" @selected(old('LOCAL_MAIL_ENVELOPE_MODE', env('LOCAL_MAIL_ENVELOPE_MODE', 'from')) === 'provider')>{{ __('local_mail.envelope_provider') }}</option>
 </select>
 @error('LOCAL_MAIL_ENVELOPE_MODE')<div class="text-danger" role="alert">{{ $message }}</div>@enderror
 <br><h5>{{__('messages.Custom SMTP server:')}}</h5>
-<label style="margin-top:15px">{{__('messages.Host')}}</label>
+<label style="margin-top:15px">{{__('messages.Host')}}</label>{!! configHelp('SMTP_HOST', __('messages.Host')) !!}
 <input type="text" class="form-control form-control-lg" class="form-control form-control-lg" name="MAIL_HOST" value="{{env('MAIL_HOST')}}" />
-<label style="margin-top:15px">{{__('messages.Port')}}</label>
+<label style="margin-top:15px">{{__('messages.Port')}}</label>{!! configHelp('SMTP_PORT', __('messages.Port')) !!}
 <input type="text" class="form-control form-control-lg" class="form-control form-control-lg" name="MAIL_PORT" value="{{env('MAIL_PORT')}}" />
-<label style="margin-top:15px">{{__('messages.Username')}}</label>
+<label style="margin-top:15px">{{__('messages.Username')}}</label>{!! configHelp('SMTP_USER', __('messages.Username')) !!}
 <input type="text" class="form-control form-control-lg" class="form-control form-control-lg" name="MAIL_USERNAME" value="{{env('MAIL_USERNAME')}}" />
-<label style="margin-top:15px">{{__('messages.Password')}}</label>
+<label style="margin-top:15px">{{__('messages.Password')}}</label>{!! configHelp('SMTP_PASSWORD', __('messages.Password')) !!}
 <input type="password" class="form-control" name="MAIL_PASSWORD" value="{{env('MAIL_PASSWORD')}}" />
-<label style="margin-top:15px">{{__('messages.Encryption type')}}</label>
+<label style="margin-top:15px">{{__('messages.Encryption type')}}</label>{!! configHelp('SMTP_ENCRYPTION', __('messages.Encryption type')) !!}
 <input type="text" class="form-control form-control-lg" class="form-control form-control-lg" name="MAIL_ENCRYPTION" value="{{env('MAIL_ENCRYPTION')}}" />
-<label style="margin-top:15px">{{__('messages.From address')}}</label>
+<label style="margin-top:15px">{{__('messages.From address')}}</label>{!! configHelp('SMTP_FROM', __('messages.From address')) !!}
 <input type="text" class="form-control form-control-lg" name="MAIL_FROM_ADDRESS" value="{{ old('MAIL_FROM_ADDRESS', env('MAIL_FROM_ADDRESS')) }}" />
 @error('MAIL_FROM_ADDRESS')<div class="text-danger" role="alert">{{ $message }}</div>@enderror
 <button type="submit" class="btn btn-primary mt-4">{{__('messages.Apply changes')}}</button>
@@ -456,7 +477,7 @@ document.getElementById("MAINTENANCE_MODE-form").addEventListener("change", func
     <div class="form-group col-lg-8">
     <input value="text" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
     <input value="HOME_FOOTER_LINK" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-	<h5 style="margin-top:50px">@php echo __('messages.HOME_FOOTER_LINK.title'); @endphp</h5>
+	<h5 style="margin-top:50px">@php echo __('messages.HOME_FOOTER_LINK.title'); @endphp</h5>{!! configHelp('HOME_FOOTER_LINK') !!}
     <p class="text-muted">@php echo __('messages.HOME_FOOTER_LINK.description'); @endphp</p>
     <div class="input-group">
     <input type="url" style="border-radius:.25rem;max-width:600px" class="form-control" aria-label="Link do rodapé" name="value" value="{{$configValue}}">
@@ -485,7 +506,7 @@ document.getElementById("MAINTENANCE_MODE-form").addEventListener("change", func
 <div class="form-group col-lg-8">
 <input value="debug" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
 <input value="debug" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-<h5 style="margin-top:50px">{{__('messages.Debug.title')}}</h5>
+<h5 style="margin-top:50px">{{__('messages.Debug.title')}}</h5>{!! configHelp('DEBUG') !!}
 <p class="text-muted">{{__('messages.Debug.description')}}</p>
 <div class="input-group">
 <div class="mb-3 form-check form-switch toggle-btn"><input name="toggle" class="switch toggle-btn" type="checkbox" id="toggle-debug" <?php if(EnvEditor::getKey('APP_DEBUG') == 'false'){echo '/>';}else{echo 'checked>';} ?> <label for="toggle-debug" class="form-check-label">{{__('messages.Enable')}}</label></div>
@@ -505,7 +526,7 @@ document.getElementById("MAINTENANCE_MODE-form").addEventListener("change", func
     <div class="form-group col-lg-8">
         <input value="homeurl" name="type" style="display:none;" type="text" class="form-control form-control-lg" required>
         <input value="LOCALE" name="entry" style="display:none;" type="text" class="form-control form-control-lg" required>
-        <h5 style="margin-top:50px">{{__('messages.LOCALE.title')}}</h5>
+        <h5 style="margin-top:50px">{{__('messages.LOCALE.title')}}</h5>{!! configHelp('LOCALE') !!}
         <p class="text-muted">{{__('messages.LOCALE.description')}}</p>
         <div class="input-group">
             <select aria-label="Idioma" style="max-width:600px" class="form-control" name="value">

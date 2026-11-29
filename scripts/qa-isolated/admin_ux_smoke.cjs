@@ -72,6 +72,20 @@ async function run(){
         const page=await context.newPage();
         page.setDefaultTimeout(15000);
         await login(page);
+        await check('Sidebar hidden during actual navigation '+width,async()=>{
+          await page.goto(base+'/admin/overview',{waitUntil:'domcontentloaded'});
+          let release;
+          const gate=new Promise(resolve=>{release=resolve});
+          await page.route('**/admin/config',async route=>{await gate; await route.continue();});
+          try {
+            await page.locator('.admin-overview-page a[href$="/admin/config"]').first().click({noWaitAfter:true});
+            await page.waitForFunction(()=>document.documentElement.classList.contains('lf-sidebar-navigating'));
+            assert.equal(await page.locator('.sidebar-default').evaluate(el=>getComputedStyle(el).visibility),'hidden');
+          } finally { release(); }
+          await page.waitForURL('**/admin/config');
+          await page.unroute('**/admin/config');
+          assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('lf-sidebar-navigating')),false);
+        });
         await check('Public report control and keyboard '+width,async()=>{
           const response=await page.goto(base+'/@auditfree',{waitUntil:'domcontentloaded'});
           assert.equal(response.status(),200);

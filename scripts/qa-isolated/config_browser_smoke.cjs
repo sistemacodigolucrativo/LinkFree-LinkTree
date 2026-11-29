@@ -123,6 +123,19 @@ async function run() {
                 const ids=await page.locator('form').evaluateAll(forms=>forms.map(f=>f.id));
                 assert(ids.indexOf('MAINTENANCE_MODE-form') < ids.indexOf('JOIN_BETA-form'), 'Maintenance must precede beta');
               }
+              if(section==='application') {
+                const form=page.locator('#ALLOW_REGISTRATION-form');
+                const before=await form.locator('#ALLOW_REGISTRATION').isChecked();
+                const help=form.locator('.lf-config-help');
+                assert.equal(await help.count(),1,'Registration help missing');
+                await help.locator('summary').click();
+                assert(await help.locator('p').isVisible(),'Registration help did not open');
+                assert.equal(await form.locator('#ALLOW_REGISTRATION').isChecked(),before,'Opening help changed setting');
+              }
+              if(section==='footer') {
+                for(const key of ['DISPLAY_CREDIT','DISPLAY_CREDIT_FOOTER','HOME_FOOTER_LINK'])
+                  assert.equal(await page.locator('#'+key+'-form .lf-config-help').count(),1,'Missing footer help '+key);
+              }
               return await layout(page,mode);
             });
           }
