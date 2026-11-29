@@ -86,4 +86,8 @@ return [
  'ENV_APP_NAME' => 'Nome da aplicação usado em áreas e mensagens compatíveis. Salvar altera o valor no arquivo de ambiente; não muda o domínio nem o remetente de e-mail.',
  'ENV_APP_LOCALE' => 'Variável de idioma aceita por este editor. A configuração principal desta instalação usa LOCALE na seção Idioma; alterar APP_LOCALE não garante alterar o idioma exibido.',
  'ENV_LOG_LEVEL' => 'Nível mínimo das mensagens de diagnóstico gravadas pela aplicação. Níveis mais detalhados podem registrar mais informações; restrinja o acesso e revise a retenção dos arquivos.',
+ 'NEW_USER_NAME' => 'Nome inicial da conta criada pelo administrador. Pode ser alterado depois na edição do usuário.',
+ 'NEW_USER_EMAIL' => 'E-mail de acesso da nova conta. Deve ser válido e não pode estar em uso por outra conta.',
+ 'NEW_USER_PASSWORD' => 'Senha inicial para acesso à nova conta. Use pelo menos oito caracteres e compartilhe-a por um meio seguro.',
+ 'VERIFICATION_REJECTION' => 'Motivo obrigatório para recusar a solicitação de selo. A decisão e a resposta são registradas no histórico da solicitação.',
 ];

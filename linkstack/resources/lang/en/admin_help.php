@@ -86,4 +86,8 @@ return [
  'ENV_APP_NAME' => 'Application name used in supported areas and messages. Saving updates the environment file; it does not change the domain or email sender.',
  'ENV_APP_LOCALE' => 'Language variable accepted by this editor. This installation uses LOCALE in the Language section; changing APP_LOCALE does not guarantee that the displayed language changes.',
  'ENV_LOG_LEVEL' => 'Minimum application diagnostic logging level. More detailed levels may record more information; restrict access and review log retention.',
+ 'NEW_USER_NAME' => 'Initial name of the account created by the administrator. It can be changed later when editing the user.',
+ 'NEW_USER_EMAIL' => 'Sign-in email for the new account. It must be valid and not already used by another account.',
+ 'NEW_USER_PASSWORD' => 'Initial password for accessing the new account. Use at least eight characters and share it securely.',
+ 'VERIFICATION_REJECTION' => 'Required reason for rejecting the badge request. The decision and response are recorded in the request history.',
 ];
