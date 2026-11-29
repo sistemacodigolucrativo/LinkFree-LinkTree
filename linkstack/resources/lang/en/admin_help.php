@@ -83,4 +83,7 @@ return [
  'USER_MEDIA' => 'Choose an image to replace this account’s media when saving. The delete button removes the corresponding image after confirmation.',
  'ABUSE_STATUS' => 'Records the report status and person making the decision. Changing status does not automatically remove or block the reported member.',
  'ABUSE_NOTE' => 'Record the facts and reasoning for the decision. A note is required to resolve or archive a report and remains in its administrative history.',
+ 'ENV_APP_NAME' => 'Application name used in supported areas and messages. Saving updates the environment file; it does not change the domain or email sender.',
+ 'ENV_APP_LOCALE' => 'Language variable accepted by this editor. This installation uses LOCALE in the Language section; changing APP_LOCALE does not guarantee that the displayed language changes.',
+ 'ENV_LOG_LEVEL' => 'Minimum application diagnostic logging level. More detailed levels may record more information; restrict access and review log retention.',
 ];

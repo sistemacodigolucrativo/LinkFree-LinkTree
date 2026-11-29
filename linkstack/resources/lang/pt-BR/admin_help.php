@@ -83,4 +83,7 @@ return [
  'USER_MEDIA' => 'Escolha uma imagem para substituir a mídia desta conta ao salvar. O botão de excluir remove a mídia correspondente após confirmação.',
  'ABUSE_STATUS' => 'Registra a situação da denúncia e o responsável pela decisão. Alterar a situação não remove nem bloqueia automaticamente o membro denunciado.',
  'ABUSE_NOTE' => 'Registre os fatos e a justificativa da decisão. Uma observação é obrigatória para resolver ou arquivar a denúncia e fica no histórico administrativo.',
+ 'ENV_APP_NAME' => 'Nome da aplicação usado em áreas e mensagens compatíveis. Salvar altera o valor no arquivo de ambiente; não muda o domínio nem o remetente de e-mail.',
+ 'ENV_APP_LOCALE' => 'Variável de idioma aceita por este editor. A configuração principal desta instalação usa LOCALE na seção Idioma; alterar APP_LOCALE não garante alterar o idioma exibido.',
+ 'ENV_LOG_LEVEL' => 'Nível mínimo das mensagens de diagnóstico gravadas pela aplicação. Níveis mais detalhados podem registrar mais informações; restrinja o acesso e revise a retenção dos arquivos.',
 ];
