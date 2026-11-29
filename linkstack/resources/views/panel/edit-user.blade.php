@@ -29,11 +29,13 @@
                             </div>
                             <div class="form-group col-lg-8">
                               <label for="field-password">{{__('messages.Password')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_PASSWORD', 'helpLabel' => __('messages.Password')])
                               <input type="password" class="form-control" name="password" placeholder="Leave empty for no change" id="field-password">
                             </div>
 
                             <div class="form-group col-lg-8">
                               <label for="field-user-logo">{{__('messages.Logo')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_MEDIA', 'helpLabel' => __('messages.Logo')])
                               <div class="mb-3">
                                 <input type="file" class="form-control form-control-lg" id="field-user-logo" name="image">
                             </div>
@@ -51,6 +53,7 @@
 
                             <div class="form-group col-lg-8">
                               <label for="field-user-background">{{__('messages.Custom background')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_MEDIA', 'helpLabel' => __('messages.Custom background')])
                               <div class="mb-3">
                                 <input type="file" class="form-control form-control-lg" id="field-user-background" name="background">
                             </div>
@@ -64,6 +67,7 @@
                             </div><br>
 
                             <label for="theme-select">{{__('messages.Select theme')}}</label>
+                            @include('components.admin-context-help', ['helpKey' => 'USER_THEME', 'helpLabel' => __('messages.Select theme')])
                               <div class="form-group col-lg-8">
                                   <select id="theme-select" style="margin-bottom: 40px;" class="form-control" name="theme" data-base-url="{{ url('') }}/@<?= Auth::user()->littlelink_name ?>">
                                       <?php
@@ -106,6 +110,7 @@
 
                             <div class="form-group col-lg-8">
                               <label for="field-littlelink-name">{{__('messages.Page URL')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_HANDLE', 'helpLabel' => __('messages.Page URL')])
                               <div class="input-group">
                             <div class="input-group-prepend">
                             <div class="input-group-text">{{ url('') }}/@</div>
@@ -120,6 +125,7 @@
                             </div>
                             <div class="form-group col-lg-8">
                               <label for="field-role">{{__('messages.Role')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_ROLE', 'helpLabel' => __('messages.Role')])
                               @if((int) $user->id === 1 || (int) $user->id === (int) Auth::id())
                                 <input class="form-control" id="field-role" value="{{ $user->role }}" readonly>
                                 <input type="hidden" name="role" value="{{ $user->role }}">

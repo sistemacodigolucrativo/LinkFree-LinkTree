@@ -76,4 +76,11 @@ return [
  'SITE_show_steps' => 'Enable the how-it-works section on the home page. Disable to hide it and its navigation link; saved text remains.',
  'SITE_show_faq' => 'Enable frequently asked questions on the home page. Disable to hide them and their navigation link; saved questions and answers remain.',
  'SITE_show_final' => 'Enable the final call to action on the home page. Disable to hide it; saved text remains for later use.',
+ 'USER_PASSWORD' => 'Enter at least eight characters to replace this account password. Leave empty to keep the current password.',
+ 'USER_HANDLE' => 'Public page address after @. Changing it changes the member page address and may leave old links outdated.',
+ 'USER_ROLE' => 'Sets the account access level: user, VIP or administrator. Administrator access grants administrative panel access and is subject to the acting administrator’s permissions.',
+ 'USER_THEME' => 'Sets the theme used on this account’s public page. It does not change installed themes or other member profiles.',
+ 'USER_MEDIA' => 'Choose an image to replace this account’s media when saving. The delete button removes the corresponding image after confirmation.',
+ 'ABUSE_STATUS' => 'Records the report status and person making the decision. Changing status does not automatically remove or block the reported member.',
+ 'ABUSE_NOTE' => 'Record the facts and reasoning for the decision. A note is required to resolve or archive a report and remains in its administrative history.',
 ];

@@ -76,4 +76,11 @@ return [
  'SITE_show_steps' => 'Ative para exibir a seção Como funciona na página inicial. Desative para ocultá-la e retirar seu acesso no menu; os textos permanecem salvos.',
  'SITE_show_faq' => 'Ative para exibir as perguntas frequentes na página inicial. Desative para ocultá-las e retirar seu acesso no menu; perguntas e respostas permanecem salvas.',
  'SITE_show_final' => 'Ative para exibir a chamada final da página inicial. Desative para ocultá-la; os textos permanecem salvos para uso posterior.',
+ 'USER_PASSWORD' => 'Preencha para substituir a senha desta conta; use pelo menos oito caracteres. Deixe vazio para manter a senha atual.',
+ 'USER_HANDLE' => 'Parte do endereço público depois de @. Alterar este valor muda o endereço da página do membro e pode deixar links antigos desatualizados.',
+ 'USER_ROLE' => 'Define o nível de acesso da conta: usuário, VIP ou administrador. Atribuir administrador concede acesso ao painel administrativo e depende das permissões do administrador responsável.',
+ 'USER_THEME' => 'Define o tema usado na página pública desta conta. A escolha não altera os temas instalados ou os perfis de outros membros.',
+ 'USER_MEDIA' => 'Escolha uma imagem para substituir a mídia desta conta ao salvar. O botão de excluir remove a mídia correspondente após confirmação.',
+ 'ABUSE_STATUS' => 'Registra a situação da denúncia e o responsável pela decisão. Alterar a situação não remove nem bloqueia automaticamente o membro denunciado.',
+ 'ABUSE_NOTE' => 'Registre os fatos e a justificativa da decisão. Uma observação é obrigatória para resolver ou arquivar a denúncia e fica no histórico administrativo.',
 ];
