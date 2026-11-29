@@ -95,6 +95,14 @@ async function run(){
           ]);
           assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-sidebar-before-navigation')),'hidden');
           assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('lf-sidebar-navigating')),false);
+          await page.goto(base+'/admin/overview',{waitUntil:'domcontentloaded'});
+          const formNavigation=page.waitForURL('**/admin/config');
+          await page.evaluate(()=>{
+            window.addEventListener('pagehide',()=>sessionStorage.setItem('qa-sidebar-form-navigation',getComputedStyle(document.querySelector('.sidebar-default')).visibility),{once:true});
+            const form=document.createElement('form'); form.method='get'; form.action='/admin/config'; document.body.appendChild(form); form.submit();
+          });
+          await formNavigation;
+          assert.equal(await page.evaluate(()=>sessionStorage.getItem('qa-sidebar-form-navigation')),'hidden','Native form navigation exposed the sidebar');
         });
         await check('Public report control and keyboard '+width,async()=>{
           const response=await page.goto(base+'/@auditfree',{waitUntil:'domcontentloaded'});

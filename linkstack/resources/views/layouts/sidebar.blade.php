@@ -127,6 +127,12 @@ if ($isAdminPanel) {
             try { url = new URL((submitter && submitter.getAttribute('formaction')) || form.action, location.href); } catch (_) { return; }
             if (url.origin === location.origin) hideAfterDispatch(event);
           });
+          // Covers native form.submit(), script redirects and browser history navigation.
+          window.addEventListener('beforeunload', function () {
+            document.documentElement.classList.add('lf-sidebar-navigating');
+            // If another handler cancels navigation, do not leave the menu hidden.
+            window.setTimeout(function () { document.documentElement.classList.remove('lf-sidebar-navigating'); }, 10000);
+          });
           window.addEventListener('pageshow', function () { document.documentElement.classList.remove('lf-sidebar-navigating'); });
         })();
       </script>
