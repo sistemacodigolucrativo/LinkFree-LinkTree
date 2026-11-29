@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>{{ __('messages.lf_error_503_title') }}</title>
+  @if(function_exists('findFile') && file_exists(base_path('assets/linkstack/images/'.findFile('favicon'))))
+  <link rel="icon" type="image/png" href="{{ asset('assets/linkstack/images/'.findFile('favicon')) }}">
+  @else
+  <link rel="icon" type="image/svg+xml" href="{{ asset('assets/linkstack/images/favicon.svg') }}">
+  @endif
   <style>
     :root { color-scheme: light dark; --bg:#f2f7f4; --surface:#fff; --fg:#18362b; --muted:#536b5e; --accent:#276641; --stroke:#d4e4da; }
     @media (prefers-color-scheme:dark) { :root { --bg:#101c17; --surface:#1a2b23; --fg:#e5f5e9; --muted:#c2d4c7; --accent:#b3ecbb; --stroke:#475a4e; } }

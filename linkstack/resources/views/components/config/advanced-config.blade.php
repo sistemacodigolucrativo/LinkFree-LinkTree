@@ -3,6 +3,7 @@
   @csrf
   <div class="form-group">
     <label for="field-AdvancedConfig">{{__('messages.Advanced Configuration file.')}}</label>
+    @include('components.admin-context-help', ['helpKey' => 'ADVANCED_CONFIG', 'helpLabel' => __('messages.Advanced Configuration file.')])
     <textarea style="width:100%;display:none;" class="form-control" name="AdvancedConfig" rows="280" id="field-AdvancedConfig">{{ file_get_contents('config/advanced-config.php') }}</textarea>
     <div id="editor" style="width:100%; height:<?php echo count(file('config/advanced-config.php')) * 24 + 15;?>px; background-color:transparent !important;" class="form-control border-1 border-light" name="AdvancedConfig" rows="280">{{ file_get_contents('config/advanced-config.php') }}</div>
   </div>

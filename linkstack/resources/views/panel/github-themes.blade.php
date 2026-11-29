@@ -16,10 +16,12 @@
         @csrf
         <div class="mb-3">
           <label class="form-label" for="theme-repository">URL do repositório GitHub</label>
+          @include('components.admin-context-help', ['helpKey' => 'THEME_REPOSITORY', 'helpLabel' => 'URL do repositório GitHub'])
           <input id="theme-repository" name="repository" type="url" class="form-control" value="https://github.com/{{ $repository }}" required>
         </div>
         <div class="mb-3">
           <label class="form-label" for="theme-visibility">Visibilidade do repositório</label>
+          @include('components.admin-context-help', ['helpKey' => 'THEME_VISIBILITY', 'helpLabel' => 'Visibilidade do repositório'])
           <select id="theme-visibility" name="private" class="form-select">
             <option value="0" @selected(!$private)>Público</option>
             <option value="1" @selected($private)>Privado</option>
@@ -27,6 +29,7 @@
         </div>
         <div class="mb-3">
           <label class="form-label" for="theme-token">Token de leitura (somente repositório privado)</label>
+          @include('components.admin-context-help', ['helpKey' => 'THEME_TOKEN', 'helpLabel' => 'Token de leitura'])
           <input id="theme-token" name="token" type="password" class="form-control" autocomplete="new-password" aria-describedby="theme-token-help">
           <small id="theme-token-help" class="text-muted">Use a permissão Contents: read. {{ $hasToken ? 'Token configurado; deixe vazio para mantê-lo.' : '' }}</small>
         </div>

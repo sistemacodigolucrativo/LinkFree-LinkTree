@@ -19,6 +19,7 @@
   
                           <div class="form-group col-lg-8">
                             <h3>{{footer('Terms')}}</h3><br>
+                            @include('components.admin-context-help', ['helpKey' => 'PAGE_TERMS', 'helpLabel' => footer('Terms')])
                             <textarea class="form-control ckeditor" name="terms" rows="3">{{ $page->terms }}</textarea>
                           </div>
                           
@@ -38,6 +39,7 @@
     
                             <div class="form-group col-lg-8">
                               <h3>{{footer('Privacy')}}</h3><br>
+                              @include('components.admin-context-help', ['helpKey' => 'PAGE_PRIVACY', 'helpLabel' => footer('Privacy')])
                               <textarea class="form-control ckeditor" name="privacy" rows="3">{{  $page->privacy }}</textarea>
                             </div>
 
@@ -57,6 +59,7 @@
       
                               <div class="form-group col-lg-8">
                                 <h3>{{footer('Contact')}}</h3><br>
+                                @include('components.admin-context-help', ['helpKey' => 'PAGE_CONTACT', 'helpLabel' => footer('Contact')])
                                 <textarea class="form-control ckeditor" name="contact" rows="3">{{ $page->contact }}</textarea>
                               </div>
                               
