@@ -30,6 +30,20 @@ Amostras geradas dinamicamente (por exemplo, laços de campos da página inicial
 - `app/Http/Controllers/AdminController.php`: persistência e validação dos formulários administrativos.
 - `app/Http/Controllers/GithubThemesController.php`: configuração e instalação de temas do GitHub.
 
+## Finalidade e efeitos dos grupos auditados
+
+| Área | Finalidade e efeito | Ajuda contextual |
+| --- | --- | --- |
+| Configurações gerais, painel, aparência, segurança, avançado e rodapé | Os controles gravam chaves de ambiente. Alguns são usados diretamente pela renderização ou pelas rotas; outros pertencem a código legado. | Cada uma das 35 chaves geradas pelos helpers tem texto específico em `resources/lang/*/admin_help.php`; há textos adicionais para página inicial, manutenção, depuração e idioma. |
+| E-mail | Os campos selecionam o transporte e os dados de conexão ou do serviço local. O teste envia para a conta administrativa. | Os modos, campos de servidor, remetente, domínio, limite e envelope têm explicações próprias. |
+| Personalização da página pública | Marca, favicon e mensagem são salvos separadamente das demais seções. Os campos dinâmicos alteram o conteúdo global; não editam perfis individuais. | Marca, favicon, mensagem e visibilidade das seções têm ajuda; rótulos e textos simples são identificados na tabela de campos. |
+| Páginas institucionais | Os três campos editam termos, privacidade e contato. Os campos fazem parte do mesmo formulário e são enviados juntos. | Há ajuda específica em cada página. |
+| Temas | A seleção de repositório e token valida o acesso GitHub; o ZIP inicia envio ao ser escolhido; as oito permissões controlam opções de aparência de membros. | Repositório, visibilidade, token, ZIP e cada permissão possuem ajuda. |
+| Contas | A criação exige nome, e-mail único e senha inicial. Na edição, senha vazia preserva a atual; perfil, mídia, endereço, tema e papel são alterados para a conta escolhida. | Há ajuda nos três campos de criação e nos campos de edição com consequências específicas. |
+| Denúncias e solicitações de selo | A situação de uma denúncia registra uma decisão sem bloquear o membro; a recusa de selo exige motivo e registra o histórico. | Situação, observação e motivo da recusa possuem ajuda. |
+| Indicações e tabela de usuários | Os controles identificados são filtros, pesquisa, seleção de linhas, colunas ou quantidade de resultados; não são configurações globais por si só. | Mantidos os rótulos existentes, sem inserir descrições genéricas. |
+| Editor de ambiente e arquivo avançado | O editor ENV limita os campos aceitos; o arquivo avançado afeta valores técnicos da aplicação. | Cada campo permitido do ENV e o editor avançado possuem ajuda. |
+
 ## Campos dinâmicos da página inicial
 
 Estes controles editam o conteúdo global da página inicial; os perfis individuais não são alterados. Campos de texto alteram o conteúdo indicado pelo rótulo. As chaves de exibição ocultam ou mostram a seção sem apagar os textos salvos.

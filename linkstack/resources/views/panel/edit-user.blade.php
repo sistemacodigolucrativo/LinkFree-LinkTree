@@ -21,10 +21,12 @@
                           @csrf
                               <div class="form-group col-lg-8">
                               <label for="field-name">{{__('messages.Name')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_NAME', 'helpLabel' => __('messages.Name')])
                               <input type="text" class="form-control" id="field-name" name="name" value="{{ $user->name }}">
                             </div>
                             <div class="form-group col-lg-8">
                               <label for="field-email">{{__('messages.Email')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_EMAIL', 'helpLabel' => __('messages.Email')])
                               <input type="email" class="form-control" id="field-email" name="email" value="{{ $user->email }}">
                             </div>
                             <div class="form-group col-lg-8">
@@ -121,6 +123,7 @@
 
                             <div class="form-group col-lg-8">
                               <label for="field-littlelink_description"> {{__('messages.Page description')}}</label>
+                              @include('components.admin-context-help', ['helpKey' => 'USER_DESCRIPTION', 'helpLabel' => __('messages.Page description')])
                               <textarea class="form-control" name="littlelink_description" rows="3" id="field-littlelink_description">{{ $user->littlelink_description }}</textarea>
                             </div>
                             <div class="form-group col-lg-8">
